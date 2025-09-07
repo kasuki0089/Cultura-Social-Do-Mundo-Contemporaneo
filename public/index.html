@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Cultura e Darwinismo Social — Demo API</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <h1>Cultura e Darwinismo Social — Demo API</h1>
+    <p>Exemplo educativo de CRUD com Express. Os dados são salvos em um arquivo JSON local.</p>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Lista de tópicos</h2>
+      <button id="reload">Recarregar</button>
+      <ul id="topic-list"></ul>
+    </section>
+
+    <section>
+      <h2>Detalhes</h2>
+      <div id="details">
+        <p>Nenhum item selecionado.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Criar</h2>
+      <form id="form-create">
+        <label>Título
+          <input name="titulo" required />
+        </label>
+        <label>Conteúdo
+          <textarea name="conteudo" required></textarea>
+        </label>
+        <label>Fontes (separadas por vírgula)
+          <input name="fontes" placeholder="UNESCO, Antropologia Cultural" />
+        </label>
+        <button type="submit">POST /api/topics</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Atualizar (PUT)</h2>
+      <form id="form-put">
+        <label>ID
+          <input name="id" placeholder="Selecione na lista ou cole aqui" required />
+        </label>
+        <label>Título
+          <input name="titulo" required />
+        </label>
+        <label>Conteúdo
+          <textarea name="conteudo" required></textarea>
+        </label>
+        <label>Fontes (vírgula)
+          <input name="fontes" />
+        </label>
+        <button type="submit">PUT /api/topics/:id</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Atualizar (PATCH)</h2>
+      <form id="form-patch">
+        <label>ID
+          <input name="id" placeholder="Selecione na lista ou cole aqui" required />
+        </label>
+        <label>Título
+          <input name="titulo" />
+        </label>
+        <label>Conteúdo
+          <textarea name="conteudo"></textarea>
+        </label>
+        <label>Fontes (vírgula)
+          <input name="fontes" />
+        </label>
+        <button type="submit">PATCH /api/topics/:id</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Excluir</h2>
+      <form id="form-delete">
+        <label>ID
+          <input name="id" placeholder="Selecione na lista ou cole aqui" required />
+        </label>
+        <button type="submit">DELETE /api/topics/:id</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Mensagens</h2>
+      <pre id="messages"></pre>
+    </section>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
